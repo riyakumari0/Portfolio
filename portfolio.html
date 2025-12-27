@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Kumari | IT Professional & Full Stack Developer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0d0d1a;
+            --card-bg: rgba(22, 27, 34, 0.7);
+            --text-color: #e0e0e0;
+            --primary-color: #ffffff;
+            --accent-green: #2ecc71;
+            --project-blue-filter: grayscale(100%) sepia(100%) hue-rotate(190deg) saturate(300%) brightness(0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+        .section { padding: 100px 0; position: relative; overflow: hidden; }
+        h2 { font-size: 2.8rem; margin-bottom: 50px; text-align: center; color: var(--primary-color); position: relative; z-index: 2; }
+        h2 span { color: var(--accent-green); }
+
+        /* --- Animated Background Blobs for Education & Certs --- */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(46, 204, 113, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(60px);
+            animation: move 20s infinite alternate;
+        }
+        .blob-2 {
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.15) 0%, transparent 70%);
+            width: 600px;
+            height: 600px;
+            right: -100px;
+            top: -100px;
+            animation: move-reverse 25s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(20%, 20%); }
+        }
+        @keyframes move-reverse {
+            from { transform: translate(10%, 10%); }
+            to { transform: translate(-20%, -20%); }
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        #particle-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+        .hero-layout {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr 1.2fr;
+            align-items: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .profile-photo {
+            width: 280px; height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--accent-green);
+            box-shadow: 0 0 50px rgba(46, 204, 113, 0.3);
+            transition: transform 0.3s;
+        }
+        .profile-photo:hover { transform: scale(1.05); }
+
+        .hero-text h1 { font-size: 3.2rem; line-height: 1.1; margin-bottom: 15px; }
+        .hero-text h1 span { color: var(--accent-green); }
+        .hero-text p { font-size: 1.1rem; font-weight: 300; opacity: 0.8; max-width: 500px; }
+
+        .skills-cloud-container { display: flex; justify-content: flex-end; }
+
+        /* --- Cards & General Layout --- */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+        .card:hover { border-color: var(--accent-green); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+        /* --- Education & Resume --- */
+        .resume-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .resume-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--primary-color); }
+        .resume-card .sub { display: block; color: var(--accent-green); font-size: 0.9rem; margin-bottom: 10px; font-weight: 500; }
+
+        /* --- Projects Grid --- */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .project-img { 
+            width: 100%; height: 230px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; 
+            border: 1px solid var(--border-color);
+            filter: var(--project-blue-filter);
+            transition: 0.3s ease;
+        }
+
+        .project-card:hover .project-img {
+             filter: grayscale(100%) sepia(100%) hue-rotate(190deg) saturate(400%) brightness(0.9);
+        }
+
+        /* --- Certifications --- */
+        .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; position: relative; z-index: 2; }
+        .cert-item { 
+            display: flex; align-items: center; gap: 15px; padding: 20px; 
+            background: rgba(255,255,255,0.05); border-radius: 12px; 
+            border: 1px solid var(--border-color); backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .cert-item:hover { background: rgba(46, 204, 113, 0.1); border-color: var(--accent-green); transform: scale(1.02); }
+        .cert-item i { color: var(--accent-green); font-size: 1.5rem; }
+
+        /* --- Chat Interface --- */
+        .chat-ui { max-width: 650px; margin: 0 auto; background: var(--card-bg); border-radius: 20px; overflow: hidden; border: 1px solid var(--border-color); backdrop-filter: blur(15px); }
+        .chat-header { background: #1a1a2e; padding: 20px; text-align: center; border-bottom: 1px solid var(--border-color); font-weight: 600; }
+        .chat-body { padding: 35px; }
+        .chat-input { width: 100%; background: #0d0d1a; border: 1px solid var(--border-color); padding: 15px; border-radius: 10px; color: white; margin-bottom: 20px; font-family: inherit; }
+        .chat-btn { width: 100%; background: var(--accent-green); color: #0d0d1a; border: none; padding: 15px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .chat-btn:hover { background: #fff; }
+
+        /* --- Footer --- */
+        footer { padding: 80px 0; border-top: 1px solid var(--border-color); text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 40px; margin-bottom: 25px; }
+        .social-links a { color: var(--text-color); font-size: 2rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent-green); transform: translateY(-8px); }
+
+        @media (max-width: 1100px) {
+            .hero-layout { grid-template-columns: 1fr; text-align: center; gap: 60px; }
+            .profile-photo { width: 220px; height: 220px; margin: 0 auto; }
+            .skills-cloud-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="container">
+            <div class="hero-layout">
+                <div class="profile-container">
+                    <img src="riya.png" alt="Riya Kumari" class="profile-photo">
+                </div>
+                
+                <div class="hero-text">
+                    <h1>Hello,<br>I am <span>Riya Kumari</span></h1>
+                    <p>IT Professional & MCA Student. I am a creative leader and team player dedicated to contributing hands-on skills to real-world projects.</p>
+                    <div style="margin-top: 25px;">
+                        <a href="#contact" class="chat-btn" style="width: auto; padding: 12px 35px; text-decoration: none; display: inline-block;">Message Me</a>
+                    </div>
+                </div>
+
+                <div class="skills-cloud-container">
+                    <canvas width="450" height="450" id="skillCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="tags" style="display: none;">
+        <ul>
+            <li><a href="#">Java</a></li>
+            <li><a href="#">JavaScript</a></li>
+            <li><a href="#">Angular</a></li>
+            <li><a href="#">CSS3</a></li>
+            <li><a href="#">Python</a></li>
+            <li><a href="#">C++</a></li>
+            <li><a href="#">HTML5</a></li>
+            <li><a href="#">React</a></li>
+            <li><a href="#">MongoDB</a></li>
+            <li><a href="#">Node.js</a></li>
+            <li><a href="#">SQL</a></li>
+            <li><a href="#">OOPs</a></li>
+            <li><a href="#">DSA</a></li>
+            <li><a href="#">AI</a></li>
+            <li><a href="#">Github</a></li>
+        </ul>
+    </div>
+
+    <section id="education" class="section">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+        <div class="container">
+            <h2>Academic <span>Excellence</span></h2>
+            <div class="resume-grid">
+                <div class="card resume-card">
+                    <h3>Master's of Computer Application</h3>
+                    <span class="sub">Noida International University | 2024 - 2026</span>
+                    <p>Currently Pursuing - CGPA: 8.7</p>
+                </div>
+                <div class="card resume-card">
+                    <h3>Bachelor's of Computer Application</h3>
+                    <span class="sub">Veer Kunwar Singh University | 2021 - 2024</span>
+                    <p>Graduated with a CGPA of 7.5</p>
+                </div>
+                <div class="card resume-card">
+                    <h3>Intermediate (CBSE)</h3>
+                    <span class="sub">Paradise Children's School | 2019 - 2021</span>
+                    <p>Achieved a CGPA of 8.53</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2>Core <span>Projects</span></h2>
+            <div class="projects-grid">
+                <div class="card project-card">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" class="project-img" alt="HomEase AI Flatmate Finder">
+                    <div class="project-info">
+                        <h3>HomEase AI Flatmate Finder</h3>
+                        <span class="tech-stack">MERN Stack, Generative AI</span>
+                        <p>Developed a full-stack web application to help users find compatible flatmates. Integrated Generative AI to analyze user preferences for matching.</p>
+                    </div>
+                </div>
+                <div class="card project-card">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" class="project-img" alt="Time Table Management">
+                    <div class="project-info">
+                        <h3>Time Table Management System</h3>
+                        <span class="tech-stack">PHP, MySQL</span>
+                        <p>Built a system to solve complex scheduling challenges during a hackathon, utilizing innovative and analytical approaches.</p>
+                    </div>
+                </div>
+                <div class="card project-card">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" class="project-img" alt="Salary Prediction Model">
+                    <div class="project-info">
+                        <h3>Salary Prediction Model</h3>
+                        <span class="tech-stack">Python, Pandas, Numpy</span>
+                        <p>Developed a predictive model to accurately forecast salaries as a key component of an IBM Certification in AI and Machine Learning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="section">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+        <div class="container">
+            <h2>Professional <span>Certifications</span></h2>
+            <div class="cert-list">
+                <div class="cert-item"><i class="fas fa-certificate"></i> Full Stack (MERN) with Gen AI - FLAMES '25</div>
+                <div class="cert-item"><i class="fas fa-trophy"></i> CODeFest Runner-up - Noida International University</div>
+                <div class="cert-item"><i class="fas fa-robot"></i> IBM AI and Machine Learning Certification</div>
+                <div class="cert-item"><i class="fas fa-shield-halved"></i> Cyber Security Industrial Visit, DUCAT, 2024</div>
+                <div class="cert-item"><i class="fas fa-paintbrush"></i> UI/UX Skills for Every Beginner - Webinar, GUVI, 2025</div>
+                <div class="cert-item"><i class="fas fa-search"></i> OSINT Webinar - M Cyber Academy, 2025</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Get in <span>Touch</span></h2>
+            <div class="chat-ui">
+                <div class="chat-header">Direct Message to Riya</div>
+                <div class="chat-body">
+                    <div class="chat-input-group">
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--accent-green);">Email Address</label>
+                        <input type="email" class="chat-input" placeholder="Enter your email...">
+                    </div>
+                    <div class="chat-input-group">
+                        <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--accent-green);">Message</label>
+                        <textarea class="chat-input" rows="4" placeholder="How can I help you today?"></textarea>
+                    </div>
+                    <button class="chat-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="http://www.linkedin.com/in/riya-kumari-164a73351" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/riyakumari0" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.instagram.com/k_riya.4/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:riya44685@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p>&copy; 2025 Riya Kumari | Greater Noida, Delhi</p>
+            <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.6;">Phone: +91-..........</p>
+        </div>
+    </footer>
+
+    <script src="https://www.goat1000.com/tagcanvas.min.js"></script>
+    <script>
+        // Particle Background
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+                    size: Math.random() * 2 + 1
+                });
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#2ecc71";
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        window.addEventListener('resize', init);
+        init(); draw();
+
+        // 3D Skill Cloud
+        window.onload = function() {
+            try {
+                TagCanvas.Start('skillCanvas', 'tags', {
+                    textColour: '#ffffff', outlineColour: 'transparent',
+                    reverse: true, depth: 0.8, maxSpeed: 0.05,
+                    wheelZoom: false, initial: [0.1, -0.1],
+                    noSelect: true, freezeActive: true
+                });
+            } catch(e) { }
+        };
+    </script>
+</body>
+</html>
